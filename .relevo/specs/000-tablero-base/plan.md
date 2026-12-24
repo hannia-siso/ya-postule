@@ -10,7 +10,7 @@
 - [x] 6. El marco del sitio: menú, "Saltar al contenido", direcciones, pestaña, foco al cambiar de sección, línea final, secciones sin construir y página que no existe (AC7 a AC10, AC13, AC17)
 - [x] 7. Columna, tarjeta y etiqueta, y la pantalla del tablero con su título (AC1 a AC4, AC17)
 - [x] 8. Tamaños de pantalla, menos movimiento y menos transparencia (AC12 a AC14)
-- [ ] 9. La publicación: un archivo por sección, `404.html` y el flujo de GitHub que publica solo si todo pasa. Comprobar el enlace real (AC8, AC18). *Hecho lo local; falta subir los cambios y comprobar el enlace*
+- [x] 9. La publicación: un archivo por sección, `404.html` y el flujo de GitHub que publica solo si todo pasa. Comprobar el enlace real (AC8, AC18)
 - [x] 10. Recorrer el sitio con teclado, sacar las dos imágenes y mostrárselas a Hannia (AC13, AC19)
 
 ## Dropped

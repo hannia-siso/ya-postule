@@ -1,6 +1,6 @@
 # Spec 000: tablero-base
 
-- Status: implementing
+- Status: in review
 - Kind: feature
 - Level: standard
 - Depends on: none

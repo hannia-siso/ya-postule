@@ -2,18 +2,16 @@
 
 ## Now
 
-- Step: implement — construido y con todas las pruebas en verde; falta publicar (AC18) y el visto bueno de Hannia a las imágenes (AC19)
-- Receiving role: implementer · mid tier
-- Next step: cuando Hannia active GitHub Pages y dé su sí para subir, guardar el punto en git, subirlo, comprobar el enlace real (tarea 9 de `plan.md`) y anotarlo aquí. Con AC18 y AC19, pasar la spec a `in review`
-- Open questions:
-  - ¿Hannia activó GitHub Pages? (Settings, Pages, Source: GitHub Actions)
-  - ¿Aprueba cómo se ve? (AC19)
+- Step: review — construido, publicado y comprobado en https://hannia-siso.github.io/ya-postule/
+- Receiving role: reviewer · strong tier
+- Next step: la revisión de la spec 000
+- Open questions: none
 - Relevant files:
-  - `resultado-computador.png` y `resultado-celular.png`, en esta carpeta: el resultado, para comparar con `design/prototypes/vista-000-*.png`
-  - `.github/workflows/publicar.yml`: la publicación
-  - `herramientas/`: las revisiones de `npm run revisar`, una por archivo
+  - `spec.md` (ver "Clarifications": el celular) y `plan.md`, en esta carpeta
+  - `resultado-computador.png` y `resultado-celular.png`, en esta carpeta, frente a `design/prototypes/vista-000-*.png`
+  - `src/`, `herramientas/` y `.github/workflows/publicar.yml`: todo lo construido
 - How to verify: desde la raíz, `npm run revisar` (debe decir "Todo está bien.") y `npm test` (27 pruebas libres y 56 aprobadas). La primera vez, antes, `npm ci`
-- Not checked: el enlace publicado, la publicación en GitHub, Safari (Q13) y lectores de pantalla
+- Not checked: Safari (no se probó), lectores de pantalla y que una publicación con pruebas en rojo se detenga (lo da el flujo, no se ensayó). La vista en celular no la revisó Hannia
 
 ## Log
 
@@ -28,7 +26,7 @@
 
 ### 2026-12-23 · implementer
 
-- Done: tareas 1 a 8 y 10 del plan, y la parte local de la 9. Las 56 pruebas aprobadas se vieron fallar antes de construir y ahora pasan, igual que las revisiones y las 27 libres. Se recorrió con teclado, y se probaron nombres muy largos y menos transparencia.
+- Done: las 10 tareas del plan. Las 56 pruebas aprobadas se vieron fallar antes de construir y ahora pasan, igual que las revisiones y las 27 libres. Se recorrió con teclado, y se probaron nombres muy largos y menos transparencia.
 - Decisions (locales, del implementador):
   - **Dependencias:** además de las que nombra la spec, solo las que trae esa base (`react-dom`, el plugin de React para Vite, los paquetes de ESLint y los tipos).
   - **Fraunces** va en la variante completa, porque la normal no trae los ejes SOFT y WONK que pide el token.
@@ -40,4 +38,6 @@
   - **Datos:** un día puede ser `hace` (ejemplos), `habil` (próximas de los ejemplos) o `fijo` (lo que escriba la persona). La versión es 1 y `datos/forma.ts` revisa la forma.
   - **Revisiones:** `tokens.css` solo declara variables que estén en `tokens.md`. Los tipos y ESLint no miran `pruebas/`, que están bajo candado.
   - **Publicación:** se publica la misma carpeta `dist/` que pasó las pruebas. Node 26.
-- Left undone: AC18 (subir y comprobar el enlace) y AC19 (el sí de Hannia). Nada se ha guardado en git ni subido; `.gitattributes` y `.githooks/pre-commit` ya están preparados en el índice.
+- Left undone: nada del plan.
+- Publicación (mismo día, con el sí de Hannia): GitHub Pages ya estaba activo. Se subió el punto beee340; el flujo pasó las revisiones y las pruebas y publicó. AC18: en el enlace real, la dirección principal y las cinco secciones responden 200, con sus títulos y las 12 tarjetas, sin pedir nada a otros sitios; una dirección que no existe responde 404 con su página. Comprobado con Chrome sin ventana.
+- AC19: ver "Clarifications". AC18 y AC19 ya no quedan pendientes.
