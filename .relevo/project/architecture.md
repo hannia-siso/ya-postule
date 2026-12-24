@@ -1,15 +1,7 @@
 # Architecture
 
-- Status: draft
+- Status: closed
 - Updated: 2026-12-23
-
-## Open
-
-Última respondida: A12 (23 de diciembre de 2026). Hannia aceptó A1 a A4 como se propusieron y cambió tres: en A5, el historial se conecta a su cuenta de GitHub; en A6, el repositorio es público; en A12, todo va en ese único repositorio público, también las notas de `.relevo/`, después de quitar lo que no es para mostrar. Se le muestra qué se quita antes de subir nada. De A7 a A11 no pidió cambios: se toman como aceptadas y se confirman en el resumen final.
-
-La limpieza se hizo el 23 de diciembre, con el sí de Hannia. Lo quitado está en un documento aparte que no se sube.
-
-Abierta: A13 (si se publica en GitHub Pages en vez de Cloudflare Pages, lo que cambiaría A4). Los registros de `decisions/` se escriben al cerrar las rondas.
 
 ## Stack
 
@@ -22,7 +14,7 @@ Abierta: A13 (si se publica en GitHub Pages en vez de Cloudflare Pages, lo que c
   - Google y LinkedIn entran directo, sin imitar sus páginas.
   - "Iniciar sesión" abre el tablero con datos de ejemplo. "Crear cuenta" sigue D41 y puede empezar vacío.
   - Las pantallas de cuenta llevan la línea "Esto es un prototipo. No uses una contraseña real". Es un agregado al diseño, aprobado por Hannia en A3.
-- Se publica en Cloudflare Pages, subiendo la carpeta ya construida (A4, en revisión en A13).
+- Se publica en GitHub Pages, de forma automática con cada cambio que se sube, bajo `/ya-postule/` (A13, reemplaza A4). Se prepara en la spec 000.
 - Control de versiones con git, en un repositorio público de la cuenta de GitHub de Hannia: https://github.com/hannia-siso/ya-postule. Incluye `.relevo/` (A12). Un punto guardado al terminar cada paso, firmado con el correo anónimo de GitHub (A5, A6).
 - Fraunces y Schibsted Grotesk van dentro del proyecto, sin pedirlas a Google (A9).
 - Playwright con Chrome para las pruebas aprobadas, Vitest para las libres y axe para accesibilidad (A10, A11).
@@ -84,7 +76,14 @@ El candado avisa, no impide: se puede saltar a propósito. El historial deja el 
 
 | Record | Decision |
 |---|---|
-| | |
+| `decisions/001-react-typescript-vite.md` | React con TypeScript y Vite, sin librería de estilos ni de componentes |
+| `decisions/002-datos-en-el-navegador.md` | Los datos simulados viven en el navegador, sin servidor |
+| `decisions/003-cuenta-simulada.md` | La cuenta es simulada y nunca guarda la contraseña |
+| `decisions/004-datos-calculados.md` | Lo que se puede calcular no se guarda |
+| `decisions/005-cuatro-partes.md` | El código se divide en pantallas, componentes, reglas y datos |
+| `decisions/006-tokens-en-css.md` | Los tokens llegan al código en un solo archivo CSS |
+| `decisions/007-pruebas-con-candado.md` | Las pruebas aprobadas van aparte y con candado |
+| `decisions/008-repositorio-publico-y-github-pages.md` | Un repositorio público, publicado en GitHub Pages |
 
 ## Open questions
 
