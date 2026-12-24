@@ -1,0 +1,15 @@
+const fs=require('fs');
+const src=fs.readFileSync(process.argv[2],'utf8');
+const fontNew='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,0&family=Schibsted+Grotesk:wght@400;500;600&display=swap">';
+const fv=op=>`font-variation-settings:'SOFT' 100,'WONK' 0,'opsz' ${op}`;
+const F=(px,h)=>`<span style="font:600 ${px}px/1 Fraunces;${fv(px<40?36:72)};white-space:nowrap">${h}</span>`;
+const HOJA='M3 29C-2 14 9 2 29 0C30 17 19 31 3 29Z';
+const e=`<span style="position:relative">e<svg viewBox="0 0 30 30" aria-hidden="true" style="position:absolute;left:.175em;top:.095em;height:.225em;width:.225em;overflow:visible"><path d="${HOJA}" fill="currentColor"/></svg></span>`;
+const linea=px=>F(px,'Ya postul'+e), pila=px=>`<span style="display:block;text-align:center">${F(px,'Ya')}<br>${F(px,'postul'+e)}</span>`;
+const mono=(px,hoja,bg='#46337a',c='#fff')=>{const s=hoja?108:116,y=hoja?142:135.6,x=95-s*.58-s*.02;return `<svg width="${px}" height="${px}" viewBox="0 0 190 190"><rect width="190" height="190" rx="44" fill="${bg}"/><g fill="${c}" style="font:600 ${s}px Fraunces;${fv(px<40?36:72)}"><text x="${x}" y="${y}">Y</text><text x="${x+s*.545}" y="${y}">P</text>${hoja?`<path transform="translate(${x+s*.6} ${y-s*.7-33}) scale(.95)" d="${HOJA}"/>`:''}</g></svg>`};
+let h=src.replace(/<link rel="stylesheet"[^>]*>/,fontNew).replace('<span class="marca">Ya<br>postulé</span>',`<span class="marca" style="display:block">${pila(23)}</span>`).split('<a class="marca marca-enc" href="#inicio">Ya postulé</a>').join(`<a class="marca marca-enc" href="#inicio">${linea(30)}</a>`);
+fs.writeFileSync('proto2.html',h);
+const base=`<meta charset="utf-8">${fontNew}<style>*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#2b2140;font:15px/1.45 'Schibsted Grotesk'}small{display:block;font-size:14px;color:#574d6e;margin-top:14px}.r{display:flex;align-items:flex-end;gap:22px}</style>`;
+const fila=(n,hj)=>`<div><div class="r">${[132,72,48,32,16].map(p=>mono(p,hj)).join('')}${mono(72,hj,'#e6dff6','#2b2140')}</div><small>${n}</small></div>`;
+fs.writeFileSync('v2.html',base+`<div style="padding:60px 60px 46px;text-align:center">${linea(150)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 60px"><div style="background:#46337a;color:#fff;border-radius:24px;padding:34px;text-align:center">${linea(56)}</div><div style="background:#e6dff6;border-radius:24px;padding:34px;text-align:center">${linea(56)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:44px 60px">${fila('1. YP unidas',0)}${fila('2. YP unidas, con la hojita',1)}</div>`);
+fs.writeFileSync('c2.html',base+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px"><div style="height:520px;border-radius:16px;overflow:hidden;background:url(ini2.png) 0 0/1100px auto no-repeat"></div><div style="height:520px;border-radius:16px;overflow:hidden;background:url(tab2.png) 0 0/1100px auto no-repeat"></div></div>`);

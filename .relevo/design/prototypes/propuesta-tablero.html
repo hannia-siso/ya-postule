@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ya postulé · Propuesta del tablero</title>
+<!-- Prototipo desechable de la etapa Design (D4). Sirve para ver y elegir; el código final no se copia de aquí. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..500,100,0&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root {
+  --hueso: #f7f3ea;
+  --tinta: #2b2140;
+  --tinta-2: #574d6e;
+  --accion: #46337a;
+  --accion-hover: #37275f;
+  --linea: rgba(43, 33, 64, .16);
+
+  /* Un color por estado: campo (suave) y forma (un tono más) */
+  --enviada: #dbe8f7;    --enviada-f: #b5d0ef;
+  --revision: #e6dff6;   --revision-f: #cbbcee;
+  --entrevista: #f8e0e7; --entrevista-f: #f0bccb;
+  --oferta: #dbefe0;     --oferta-f: #b3dcc0;
+  --cerrada: #ebe4d7;    --cerrada-f: #d8ccb8;
+
+  --vidrio: rgba(255, 255, 255, .6);
+  --vidrio-borde: rgba(255, 255, 255, .95);
+  --titulo: 'Fraunces', Georgia, serif;
+  --texto: 'Schibsted Grotesk', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--hueso); color: var(--tinta); font: 400 15px/1.45 var(--texto); min-height: 100vh; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 3px solid var(--accion); outline-offset: 2px; }
+h1, h2, .marca { font-family: var(--titulo); font-weight: 400; font-variation-settings: 'SOFT' 100, 'WONK' 0; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.vidrio {
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+  border: 1px solid var(--vidrio-borde);
+}
+
+/* Barra */
+.barra { position: sticky; top: 12px; z-index: 5; margin: 12px 32px 0; padding: 8px 10px 8px 22px; border-radius: 20px; display: flex; align-items: center; gap: 28px; box-shadow: 0 6px 20px -12px rgba(43, 33, 64, .35); }
+.marca { font-size: 23px; white-space: nowrap; }
+.barra nav { display: flex; gap: 4px; margin-left: auto; }
+.barra nav a { color: var(--tinta); text-decoration: none; padding: 9px 14px; border-radius: 12px; white-space: nowrap; }
+.barra nav a:hover { background: rgba(255, 255, 255, .7); }
+.barra nav a[aria-current] { background: #fff; font-weight: 600; }
+
+/* Encabezado */
+.cabeza { padding: 40px 32px 24px; display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: start; }
+h1 { font-size: 42px; line-height: 1.1; letter-spacing: -.01em; max-width: 21ch; text-wrap: balance; }
+.boton { background: var(--accion); color: #fff; font-weight: 600; padding: 13px 20px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.boton:hover { background: var(--accion-hover); }
+.sigue { grid-column: 1 / -1; margin-top: 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; }
+.sigue h2 { font-size: 19px; }
+.sigue button { padding: 4px 0; border-bottom: 1px solid var(--linea); }
+.sigue button:hover { border-color: var(--tinta); }
+.sigue b { font-weight: 600; }
+
+/* Búsqueda */
+.filtros { padding: 0 32px 16px; display: flex; gap: 10px; align-items: center; }
+.campo { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #776c8e; border-radius: 12px; padding: 0 12px; height: 42px; }
+.campo input { border: 0; background: none; outline: 0; width: 250px; }
+.campo:focus-within { outline: 3px solid var(--accion); outline-offset: 2px; }
+.campo select { border: 0; background: none; outline: 0; height: 100%; }
+.filtros [hidden] { display: none; }
+.enlace { text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
+
+/* Tablero */
+.tablero { padding: 0 32px 48px; display: grid; grid-template-columns: repeat(5, minmax(232px, 1fr)); gap: 12px; align-items: stretch; overflow-x: auto; }
+.columna { --campo: var(--enviada); --forma: var(--enviada-f); position: relative; overflow: hidden; background: var(--campo); border-radius: 26px; padding: 18px 10px 14px; min-height: 480px; }
+.columna[data-e="revision"] { --campo: var(--revision); --forma: var(--revision-f); }
+.columna[data-e="entrevista"] { --campo: var(--entrevista); --forma: var(--entrevista-f); }
+.columna[data-e="oferta"] { --campo: var(--oferta); --forma: var(--oferta-f); }
+.columna[data-e="cerrada"] { --campo: var(--cerrada); --forma: var(--cerrada-f); }
+/* Forma de un solo tono por columna: es lo que el vidrio deja ver */
+.columna::before { content: ''; position: absolute; width: 230px; aspect-ratio: 1; border-radius: 50%; background: var(--forma); top: 96px; right: -84px; }
+.columna:nth-child(2)::before { top: 190px; right: auto; left: -96px; }
+.columna:nth-child(3)::before { top: 60px; right: -60px; }
+.columna:nth-child(4)::before { top: 120px; right: auto; left: -70px; }
+.columna:nth-child(5)::before { top: 200px; right: -100px; }
+.columna > * { position: relative; }
+.columna h2 { font-size: 20px; display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px 14px; }
+.columna h2 span { font: 500 15px var(--texto); }
+.columna ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.vacia { padding: 4px 8px; color: var(--tinta-2); }
+
+.tarjeta { position: relative; border-radius: 16px; padding: 14px 14px 10px; box-shadow: 0 8px 18px -14px rgba(43, 33, 64, .5); transition: transform .16s ease-out, background .16s; }
+.tarjeta:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .78); }
+.tarjeta .abrir { font-weight: 600; font-size: 16px; line-height: 1.25; }
+.tarjeta .abrir::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+.tarjeta .abrir:focus-visible { outline: 0; }
+.tarjeta .abrir:focus-visible::after { outline: 3px solid var(--accion); outline-offset: 2px; }
+.tarjeta p { margin-top: 2px; }
+.tarjeta .dato { display: flex; gap: 7px; align-items: center; color: var(--tinta-2); font-size: 14px; margin-top: 8px; }
+.tarjeta .dato + .dato { margin-top: 3px; }
+.tarjeta .nota { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--linea); font-weight: 500; font-size: 14px; }
+
+/* Etiqueta: siempre se ve como algo que se toca */
+.etiqueta { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 10px; font-size: 14px; font-weight: 500; margin-top: 10px; border: 1px solid #776c8e; background: rgba(255, 255, 255, .55); }
+.etiqueta:hover { background: #fff; border-color: var(--tinta); }
+.etiqueta .va { width: 12px; height: 12px; margin-left: -1px; }
+.etiqueta.si { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.etiqueta.si:hover { background: var(--accion); border-color: var(--accion); }
+
+/* Panel */
+dialog { margin: 12px 12px 12px auto; height: calc(100dvh - 24px); max-height: none; width: min(440px, calc(100vw - 24px)); border-radius: 28px; padding: 26px 28px; color: inherit; background: rgba(255, 253, 249, .58); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); border: 1px solid #fff; box-shadow: -18px 0 50px -24px rgba(43, 33, 64, .45); overflow-y: auto; }
+dialog::backdrop { background: rgba(255, 252, 246, .42); }
+dialog[open] { animation: entra .22s ease-out; }
+@keyframes entra { from { transform: translateX(28px); opacity: 0; } }
+.cerrar { float: right; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin: -6px -8px 0 12px; }
+.cerrar:hover { background: #fff; }
+dialog h2 { font-size: 29px; line-height: 1.15; }
+dialog .bajo { margin-top: 8px; }
+.criterios { list-style: none; padding: 0; margin-top: 22px; }
+.criterios li { padding: 14px 0; border-top: 1px solid var(--linea); display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.criterios b { font-weight: 600; }
+.criterios p { grid-column: 1 / -1; color: var(--tinta-2); }
+.estado { display: inline-flex; gap: 5px; align-items: center; font-size: 14px; font-weight: 500; }
+.datos { margin-top: 22px; }
+.datos div { display: grid; grid-template-columns: 148px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--linea); }
+.datos dt { color: var(--tinta-2); }
+.datos dd { margin: 0; font-weight: 500; }
+
+.aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 14px; max-width: calc(100vw - 32px); opacity: 0; pointer-events: none; transition: opacity .16s; z-index: 9; }
+.aviso.ver { opacity: 1; }
+
+@media (max-width: 1080px) {
+  .barra, .cabeza, .filtros, .tablero { margin-inline: 0; padding-inline: 16px; }
+  .barra { margin: 8px 16px 0; padding: 10px 12px; flex-wrap: wrap; gap: 4px 12px; }
+  .barra nav { margin: 0; flex-wrap: wrap; }
+  .barra nav a { padding: 7px 10px; }
+  h1 { font-size: 34px; }
+}
+@media (max-width: 620px) {
+  .cabeza { grid-template-columns: 1fr; gap: 16px; }
+  .boton { justify-content: center; }
+  .filtros { flex-wrap: wrap; }
+  .campo { flex: 1 1 100%; }
+  .campo input, .campo select { flex: 1; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .tarjeta:hover { transform: none; } }
+@media (prefers-reduced-transparency: reduce) { .vidrio, .tarjeta:hover, dialog { background: #fffdf8; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+</style>
+</head>
+<body>
+<svg class="oculto" aria-hidden="true">
+  <symbol id="hoja" viewBox="0 0 16 16"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5.2h3.5M6.2 8.4h4M6.2 11h4"/></symbol>
+  <symbol id="fecha" viewBox="0 0 16 16"><rect x="2" y="3.2" width="12" height="10.8" rx="2"/><path d="M2 6.8h12M5.3 1.6v3M10.7 1.6v3"/></symbol>
+  <symbol id="si" viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.2c0 3.4-2.3 5.7-5.4 7-3.1-1.3-5.4-3.6-5.4-7V3.4z"/><path d="M5.5 7.9l1.8 1.8 3.3-3.5"/></symbol>
+  <symbol id="no" viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.2c0 3.4-2.3 5.7-5.4 7-3.1-1.3-5.4-3.6-5.4-7V3.4z"/><path d="M5.8 7.8h4.4"/></symbol>
+  <symbol id="va" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></symbol>
+  <symbol id="mas" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="busca" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="x" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></symbol>
+</svg>
+
+<header class="barra vidrio">
+  <span class="marca">Ya postulé</span>
+  <nav aria-label="Principal">
+    <a href="#" aria-current="page">Mis postulaciones</a>
+    <a href="#" data-fuera="Ofertas verificadas">Ofertas verificadas</a>
+    <a href="#" data-fuera="Cómo verificamos">Cómo verificamos</a>
+    <a href="#" data-fuera="Perfil y privacidad">Perfil y privacidad</a>
+  </nav>
+</header>
+
+<main>
+  <section class="cabeza">
+    <h1 id="resumen"></h1>
+    <button class="boton" data-fuera="Agregar postulación"><svg aria-hidden="true"><use href="#mas"/></svg>Agregar postulación</button>
+    <div class="sigue" id="sigue"><h2>Lo que sigue</h2></div>
+  </section>
+
+  <form class="filtros" onsubmit="return false">
+    <label class="campo"><svg aria-hidden="true"><use href="#busca"/></svg><span class="oculto">Buscar por cargo o empresa</span><input id="q" type="search" placeholder="Buscar por cargo o empresa"></label>
+    <label class="campo"><span class="oculto">Plataforma</span><select id="plat"><option value="">Todas las plataformas</option></select></label>
+    <button class="enlace" type="button" id="quitar" hidden>Quitar filtros</button>
+    <span role="status" id="cuenta" class="oculto"></span>
+  </form>
+
+  <section class="tablero" id="tablero" aria-label="Postulaciones por estado" tabindex="0"></section>
+</main>
+
+<dialog id="panel" aria-labelledby="panel-t"></dialog>
+<div class="aviso" role="status" id="aviso"></div>
+
+<script>
+const ESTADOS = [['enviada', 'Enviada'], ['revision', 'En revisión'], ['entrevista', 'Entrevista o prueba'], ['oferta', 'Oferta recibida'], ['cerrada', 'Cerrada']];
+// Datos simulados: empresas inventadas
+const P = [
+  { e: 'enviada', c: 'Diseño UX/UI junior', em: 'Estudio Frailejón', h: 'Diseño UX', f: '17 dic', p: 'Computrabajo' },
+  { e: 'enviada', c: 'Asistente de marketing digital', em: 'Café Tres Cumbres', h: 'Marketing', f: '16 dic', p: 'LinkedIn' },
+  { e: 'enviada', c: 'Diseño de contenido', em: 'Ruta Clara', h: 'Diseño UX', f: '14 dic', p: 'Sitio de la empresa', v: 1 },
+  { e: 'enviada', c: 'Práctica en investigación de usuarios', em: 'Lupa Social', h: 'Diseño UX', f: '13 dic', p: 'Magneto' },
+  { e: 'revision', c: 'Diseño de producto junior', em: 'Andén Digital', h: 'Diseño UX', f: '9 dic', p: 'LinkedIn' },
+  { e: 'revision', c: 'Auxiliar de comunicaciones', em: 'Fundación Río Arriba', h: 'Marketing', f: '7 dic', p: 'Servicio Público de Empleo' },
+  { e: 'revision', c: 'Diseño visual', em: 'Taller Colibrí', h: 'Diseño UX', f: '4 dic', p: 'Magneto' },
+  { e: 'entrevista', c: 'Community manager', em: 'Pan de Barrio', h: 'Marketing', f: '28 nov', p: 'LinkedIn', s: ['Lunes 21 dic', 'entregar la prueba'] },
+  { e: 'entrevista', c: 'Diseño UX/UI', em: 'Nube Andina', h: 'Diseño UX', f: '1 dic', p: 'Sitio de la empresa', v: 1, s: ['Martes 22 dic, 10:00 a. m.', 'entrevista'] },
+  { e: 'oferta', c: 'Asistente de diseño', em: 'Hilo y Papel', h: 'Diseño UX', f: '20 nov', p: 'Computrabajo', s: ['Miércoles 23 dic', 'responder la oferta'] },
+  { e: 'cerrada', c: 'Diseño gráfico', em: 'Imprenta del Valle', h: 'Diseño UX', f: '12 nov', p: 'Computrabajo', m: 'Sin respuesta' },
+  { e: 'cerrada', c: 'Analista de contenido', em: 'Señal Medios', h: 'Marketing', f: '5 nov', p: 'LinkedIn', m: 'No seleccionada' }
+];
+const $ = id => document.getElementById(id);
+const ico = (n, k = '') => `<svg class="${k}" aria-hidden="true"><use href="#${n}"/></svg>`;
+const etiqueta = (x, i) => `<button class="etiqueta ${x.v ? 'si' : ''}" data-ver="${i}" aria-haspopup="dialog">${ico(x.v ? 'si' : 'no')}${x.v ? 'Verificada' : 'Sin verificar'}<span class="oculto">: ver por qué, ${x.em}</span>${ico('va', 'va')}</button>`;
+
+const activas = P.filter(x => x.e !== 'cerrada').length;
+$('resumen').textContent = `Llevas ${P.length} postulaciones y ${activas} siguen activas.`;
+$('sigue').insertAdjacentHTML('beforeend', P.map((x, i) => x.s ? `<button data-abrir="${i}" aria-haspopup="dialog"><b>${x.s[0]}:</b> ${x.s[1]}, ${x.em}</button>` : '').join(''));
+$('plat').insertAdjacentHTML('beforeend', [...new Set(P.map(x => x.p))].sort().map(p => `<option>${p}</option>`).join(''));
+
+function pintar() {
+  const llano = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const q = llano($('q').value.trim()), pl = $('plat').value, hay = !!(q || pl);
+  const ver = P.map((x, i) => [x, i]).filter(([x]) => (!q || llano(x.c + ' ' + x.em).includes(q)) && (!pl || x.p === pl));
+  $('quitar').hidden = !hay;
+  $('cuenta').textContent = hay ? ver.length === 1 ? '1 postulación coincide' : `${ver.length} postulaciones coinciden` : '';
+  $('tablero').innerHTML = ESTADOS.map(([id, n]) => {
+    const l = ver.filter(([x]) => x.e === id);
+    return `<section class="columna" data-e="${id}"><h2>${n} <span>${l.length}<span class="oculto"> ${l.length === 1 ? 'postulación' : 'postulaciones'}</span></span></h2>${l.length ? `<ul>${l.map(([x, i]) => `
+      <li class="tarjeta vidrio">
+        <button class="abrir" data-abrir="${i}" aria-haspopup="dialog">${x.c}</button>
+        <p>${x.em}</p>
+        <p class="dato">${ico('hoja')}<span class="oculto">Hoja de vida:</span>${x.h}</p>
+        <p class="dato">${ico('fecha')}<span class="oculto">Fecha:</span>${x.f}</p>
+        ${etiqueta(x, i)}
+        ${x.s ? `<p class="nota">${x.s[0]}: ${x.s[1]}</p>` : ''}${x.m ? `<p class="nota">${x.m}</p>` : ''}
+      </li>`).join('')}</ul>` : `<p class="vacia">${hay ? 'Nada coincide aquí.' : 'Aún no tienes postulaciones aquí.'}</p>`}</section>`;
+  }).join('');
+}
+
+const cerrar = `<button class="cerrar" data-cerrar aria-label="Cerrar">${ico('x')}</button>`;
+function verificacion(x) {
+  const c = x.v ? [
+    ['NIT en el RUES', 'La empresa está registrada y activa.'],
+    ['Correo corporativo', 'Escriben desde el dominio de la empresa.'],
+    ['Ningún cobro', 'No piden dinero en ningún paso del proceso.'],
+    ['Salario y funciones claros', 'La oferta dice cuánto pagan y qué harías.']
+  ] : [
+    ['NIT en el RUES', 'Pide el NIT y búscalo en el RUES, el registro de empresas del país.'],
+    ['Correo corporativo', 'Mira si te escriben desde el dominio de la empresa y no desde una cuenta personal.'],
+    ['Ningún cobro', 'Si te piden plata, no sigas. En Colombia la ley prohíbe cobrarle a quien se postula.'],
+    ['Salario y funciones claros', 'Busca cuánto pagan y qué harías. Si no está, pregúntalo antes de enviar más datos.']
+  ];
+  return `${cerrar}<h2 id="panel-t">${x.v ? 'Oferta verificada' : 'Oferta sin verificar'}</h2>
+    <p class="bajo">${x.c}, ${x.em}</p>
+    <p class="bajo">${x.v ? 'Revisamos a mano estos cuatro puntos y los cumple todos.' : `La guardaste desde ${x.p} y no la hemos revisado. Eso no quiere decir que sea falsa. Esto es lo que puedes mirar tú:`}</p>
+    <ul class="criterios">${c.map(([t, d]) => `<li><b>${t}</b>${x.v ? `<span class="estado">${ico('si')}Cumple</span>` : ''}<p>${d}</p></li>`).join('')}</ul>`;
+}
+const detalle = (x, i) => `${cerrar}<h2 id="panel-t">${x.c}</h2><p class="bajo">${x.em}</p>
+  <dl class="datos">${[['Plataforma', x.p], ['Hoja de vida enviada', x.h], ['Fecha', x.f], ['Estado', ESTADOS.find(([id]) => id === x.e)[1] + (x.m ? `, ${x.m.toLowerCase()}` : '')], x.s && ['Lo que sigue', `${x.s[0]}: ${x.s[1]}`]].filter(Boolean).map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>${etiqueta(x, i)}`;
+
+let reloj;
+function avisar(t) { $('aviso').textContent = t; $('aviso').classList.add('ver'); clearTimeout(reloj); reloj = setTimeout(() => $('aviso').classList.remove('ver'), 3500); }
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-ver],[data-abrir],[data-cerrar],[data-fuera],a'), d = $('panel');
+  if (ev.target === d) return d.close();
+  if (!b) return;
+  if (b.tagName === 'A') ev.preventDefault();
+  if (b.dataset.fuera) return avisar(`"${b.dataset.fuera}" se diseña más adelante. Aquí solo está el tablero.`);
+  if ('cerrar' in b.dataset) return d.close();
+  const i = b.dataset.ver ?? b.dataset.abrir;
+  if (i === undefined) return;
+  d.innerHTML = b.dataset.ver !== undefined ? verificacion(P[i]) : detalle(P[i], i);
+  if (!d.open) d.showModal(); else d.querySelector('.cerrar').focus();
+});
+$('q').addEventListener('input', pintar);
+$('plat').addEventListener('change', pintar);
+$('quitar').addEventListener('click', () => { $('q').value = ''; $('plat').value = ''; pintar(); $('q').focus(); });
+pintar();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Dependencias y carpeta construida
+node_modules/
+dist/
+
+# Resultados de las pruebas
+test-results/
+playwright-report/
+
+# Claves y ajustes de cada computador
+.env
+.env.*
+.claude/settings.local.json
