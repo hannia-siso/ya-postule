@@ -25,6 +25,8 @@ Any role may add a line. Only the user decides what leaves this file and becomes
 | 2026-12-20 | Design | Hannia decidió presentar conectar plataformas (D29) como una función real del producto, no como concepto. |
 | 2026-12-22 | Design | "Cómo cuidamos tus datos" no dice quién responde por los datos (D51). Antes de publicar la app con datos reales, la ley pide nombre, ciudad, dirección, correo y teléfono de quien responde, cómo hacer una petición y los plazos: 10 días hábiles para preguntas y 15 para reclamos (Ley 1581 de 2012, Decreto 1377 de 2013). También: que lo revise alguien de derecho, confirmar si la ley cambió (en 2026 había proyectos de reforma) y decidir qué pasa con menores de 18. |
 | 2026-12-22 | Design | El prototipo no muestra cómo cambiar a mano el estado de una postulación, ni cómo elegir el motivo al cerrarla (Q11, D35). Se diseña en la spec 001, con el botón que pide D2 como alternativa a arrastrar. |
+| 2026-12-23 | Spec 000 | Antes de poner el enlace en el portafolio: terminar la 002, para que "Agregar" exista (Q2), y decidir la imagen y el texto que aparecen al compartirlo en LinkedIn o WhatsApp. |
+| 2026-12-23 | Spec 000 | Las próximas fechas de ejemplo no tienen en cuenta los festivos de Colombia, así que una entrevista puede caer en uno (Q4). |
 
 ## Debt
 
@@ -46,3 +48,4 @@ When this list gets heavy, the close step suggests a cleanup session. The user m
 | 2026-12-11 | `commands/handoff.md` | Remite a `.relevo/framework/rules.md`, que no existe. Las reglas están en `AGENTS.md`. |
 | 2026-12-19 | `stages/design.md` | La etapa pide cerrar el brief antes de mostrar algo y luego comparar tres direcciones. Hannia pidió ver la pantalla representativa para poder responder, y con esa sola propuesta ya eligió color, vidrio y tipografía. La etapa no dice qué hacer cuando la dirección queda elegida antes de las tres. |
 | 2026-12-22 | `stages/design.md`, `templates/tokens.md` | No hay un lugar para los dibujos propios (manchas, scribbles, íconos), y quien construye no puede copiar del prototipo. Se creó `design/formas.svg`. |
+| 2026-12-23 | `stages/spec-000.md`, `stages/design.md` | Piden construir todos los componentes base en la spec 000. Con 16 componentes, más montar el proyecto y publicar, no cabe en unas diez tareas. Hannia aceptó construir cada uno en la primera spec que lo usa. |

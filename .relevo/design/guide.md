@@ -7,7 +7,7 @@ Short: rules, not an essay.
 -->
 
 - Status: closed
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Accessibility mode: base (D2), con contraste AA en todos los textos y siempre un botón como alternativa a arrastrar
 - Representative screen: tablero de postulaciones en computador (D4), en `design/prototypes/prototipo.html`. Aprobado por Hannia el 22 de diciembre de 2026
 
@@ -59,7 +59,7 @@ Ya postulé es para personas de 18 a 31 años en Colombia que buscan empleo en v
 
 ## Base components
 
-Se describen aquí y se construyen en la spec 000. Todos llevan foco visible, se usan con teclado y tienen nombre para lectores de pantalla.
+Se describen aquí. Cada uno se construye en la primera spec que lo usa (Hannia, 23 de diciembre de 2026). Todos llevan foco visible, se usan con teclado y tienen nombre para lectores de pantalla.
 
 | Component | What it is for | States |
 |---|---|---|
@@ -158,6 +158,16 @@ Todo lo que Hannia decidió en Design, con su número. Las specs lo citan.
 - **D54, el tablero mientras carga y sin conexión:** aprobado como está en el prototipo. Cargando: el tablero aparece de una vez con sus colores y barras suaves en lugar del texto, sin ruedita girando, y "Un respiro" ya se puede leer. Sin conexión: "No pudimos traer tus postulaciones. No se perdió nada. Revisa tu conexión e inténtalo de nuevo", con un solo botón.
 - **D55, logo:** el nombre en Fraunces 550, con una hojita del mismo color como tilde de la "é". La versión reducida es "YP", en Fraunces 400, unidas por el remate de arriba y con la hojita en todos los tamaños. Sale de los bocetos de Hannia (la ramita y el monograma), que probó también su letra a mano y la "t" hecha ramita y prefirió Fraunces. A 16 px la hojita se ve casi como un punto; se le dijo y lo aceptó. Imagen: `vista-logo.png`. Descartadas: `vista-logo-opciones.png`, `vista-logo-v2.png` y `vista-logo-v3.png`.
 - **Detalles del paso 3:** quien crea la cuenta desde el corazón vuelve a la oferta guardada sin la pregunta de D41 (la opción de conectar queda en el tablero vacío), y en el tablero vacío las columnas no repiten "Aún no tienes postulaciones aquí". Se le mostraron a Hannia y no pidió cambios.
+
+### Decidido al definir las specs
+
+Con el número de su pregunta en la spec donde se decidió.
+
+- **000, Q2:** lo que todavía no funciona no se muestra como si funcionara.
+- **000, Q3:** quien abre directo la dirección del tablero lo ve con los datos de ejemplo, sin iniciar sesión, para poder enlazarlo desde el portafolio. Cambia lo que hacía el prototipo, donde sin cuenta solo se ven Inicio, las pantallas de cuenta y Ofertas.
+- **000, Q5:** en cada columna, primero las que tienen fecha próxima, de la más cercana a la más lejana; después las demás, de la más reciente a la más antigua.
+- **000, Q7:** cada página termina con la línea "Prototipo de un caso de estudio. Las postulaciones y las empresas son inventadas." en `letra-apoyo` y `tinta-2`.
+- **000, Q11:** cada página empieza con "Saltar al contenido", que solo se ve al llegar con Tab.
 
 ### Wireframes de Hannia (seis fotos, 19 de diciembre, transcritas)
 

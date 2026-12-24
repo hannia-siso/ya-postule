@@ -35,17 +35,18 @@ The route itself (milestones, the goal of each spec) is in `project/roadmap.md`.
 
 | Spec | Status | Level | Depends on |
 |---|---|---|---|
-| 000-tablero-base | pending | standard | none |
-| 001-seguir-postulacion | pending | standard | 000 |
-| 002-agregar-postulacion | pending | standard | 000 |
+| 000-tablero-base | open | standard | none |
+| 007-tablero-completo | pending | standard | 000 |
+| 001-seguir-postulacion | pending | standard | 007 |
+| 002-agregar-postulacion | pending | standard | 007 |
 | 003-ofertas-verificadas | pending | standard | 001 |
 | 004-pantallas-de-apoyo | pending | standard | 002, 003 |
-| 005-comunidad | pending | standard | 000 |
+| 005-comunidad | pending | standard | 007 |
 | 006-hojas-de-vida | pending | standard | 002 |
 
 ## Next
 
-Definir la spec 000-tablero-base con Hannia, como planificador, en el nivel fuerte. Además del tablero, la 000 crea lo que `project/architecture.md` da por hecho: el proyecto, los tres comandos, el candado de las pruebas y la publicación en GitHub Pages. Aún no hay código.
+Implementar la spec 000-tablero-base, como implementador, en el nivel medio. Está definida, con sus pruebas bajo candado; todavía no hay código del sitio. Después siguen la 007, la 001 y la 002, en ese orden.
 
 ## Read first
 

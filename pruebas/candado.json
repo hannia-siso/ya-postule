@@ -1,0 +1,11 @@
+{
+  "archivos": {
+    "playwright.config.ts": "ca72ae3ada11cd97d77e808709e89cc235c682bcd5ef62220f701bf8f8e4514a",
+    "pruebas/aprobadas/000-tablero-base/accesibilidad.spec.ts": "65d2054fec8e727b39710a85bb74adff2124d364638bacfa27eb00ad2946cd79",
+    "pruebas/aprobadas/000-tablero-base/ejemplos.ts": "563de6bcd3a9eda8113bc9d4b75f607ee5fbc294bda920559ae80a37e66995ed",
+    "pruebas/aprobadas/000-tablero-base/revisar.spec.ts": "45f83b11a7d4d14dfdc8e65682dc1861412b2823b761d83413e6ea507d6ea369",
+    "pruebas/aprobadas/000-tablero-base/sitio.spec.ts": "e60725f9953b2c4b2cac5b61644636b4e6df00f3070d7c252f8c8558263aeb95",
+    "pruebas/aprobadas/000-tablero-base/tablero.spec.ts": "e81c88c86c4758b48441d4c51c67c46f043596fff09b49a5e1b97d1e64827c09",
+    "pruebas/servidor.mjs": "e298b19a431052ff7b848b06b894c799d50a1c3a12090c719b0bc90b1ca6538c"
+  }
+}

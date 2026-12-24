@@ -8,7 +8,7 @@ Keep the headings and the table headers in English, exactly as they are: a progr
 -->
 
 - Status: confirmed
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Milestones
 
@@ -20,13 +20,14 @@ One "###" heading per milestone, in order, with the specs that lead to it. -->
 | Spec | Goal | Depends on |
 |---|---|---|
 | 000-tablero-base | El sitio abre con su menú y muestra el tablero con postulaciones simuladas en cinco columnas | none |
-| 001-seguir-postulacion | Abres una postulación, cambias su estado, escribes tu nota, ves si la oferta está verificada y por qué, y cómo prepararte si tienes entrevista o prueba | 000 |
+| 007-tablero-completo | Buscas y filtras tus postulaciones, ves lo próximo y tus avisos, lees un mensaje de ánimo con la línea de apoyo, y sabes qué pasa mientras carga o sin conexión | 000 |
+| 001-seguir-postulacion | Abres una postulación, cambias su estado, escribes tu nota, ves si la oferta está verificada y por qué, y cómo prepararte si tienes entrevista o prueba | 007 |
 
 ### M2: Agregas una postulación sin perder tiempo
 
 | Spec | Goal | Depends on |
 |---|---|---|
-| 002-agregar-postulacion | Creas tu cuenta y llenas el tablero vacío conectando tus plataformas o el correo, con un enlace o a mano | 000 |
+| 002-agregar-postulacion | Creas tu cuenta y llenas el tablero vacío conectando tus plataformas o el correo, con un enlace o a mano | 007 |
 | 006-hojas-de-vida | Ves tus hojas de vida, en cuántas postulaciones usaste cada una, y las renombras, reemplazas o eliminas | 002 |
 
 ### M3: Sabes si una oferta es confiable antes de dar tus datos
@@ -39,7 +40,7 @@ One "###" heading per milestone, in order, with the specs that lead to it. -->
 
 | Spec | Goal | Depends on |
 |---|---|---|
-| 005-comunidad | Lees, escribes y respondes en la comunidad con seudónimo, y reportas lo que va contra las reglas | 000 |
+| 005-comunidad | Lees, escribes y respondes en la comunidad con seudónimo, y reportas lo que va contra las reglas | 007 |
 
 ## Not placed yet
 

@@ -6,7 +6,7 @@ This is a neutral list. The format the code consumes is decided in Architecture 
 A value that is not here may not be used.
 -->
 
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 Salen del tablero aprobado (D4). El prototipo usaba medidas sueltas (por ejemplo 18, 20, 22, 23, 24 y 26 px de radio); aquí están ordenadas en una escala corta. Se probó la escala en una copia del prototipo y el estilo se conserva (`prototypes/vista-tablero-medidas.png`). Donde el prototipo y este archivo difieran en unos píxeles, manda este archivo.
 
@@ -105,6 +105,7 @@ Blanco sobre accion, 10.42; sobre accion-hover, 12.98; sobre tinta, 15.06. Los t
 | icono | 16 px, trazo 1.6 | Íconos junto al texto |
 | icono-menu | 24 px, trazo 1.25 | Íconos del menú |
 | trazo | 2.4 px, puntas redondas | Todos los scribbles. No cambia al agrandar el dibujo |
+| grosor-linea | 1 px | Bordes y líneas. Aprobado por Hannia al definir la spec 000 |
 | ancho-menu | 110 px, separado 16 px del borde | Menú lateral. El contenido empieza a 144 px |
 | ancho-panel | 440 px, o la pantalla menos 24 px | Panel lateral |
 | ancho-columna | mínimo 220 px; 200 px por debajo de pantalla-amplia | Columnas del tablero |
