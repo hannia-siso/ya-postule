@@ -12,7 +12,7 @@ and only when a stage changes status, a spec opens or closes, or the reading lis
 - Level: standard
 - Language of result documents: español
 - Panel: on
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Project phase
 
@@ -24,7 +24,7 @@ In an existing project the four stages are `skipped`: the work goes straight to 
 | Explore | closed | `project/product.md` (draft) |
 | Grill | closed | `project/product.md` (closed) |
 | Design | closed | `design/tokens.md`, `design/guide.md` (closed) |
-| Architecture | pending | `project/architecture.md` |
+| Architecture | closed | `project/architecture.md`, `project/decisions/` (closed) |
 
 ## Specs
 
@@ -45,11 +45,12 @@ The route itself (milestones, the goal of each spec) is in `project/roadmap.md`.
 
 ## Next
 
-Architecture, como planificador, en el nivel fuerte: decidir con Hannia, en rondas (letra A), con qué y cómo se construye el prototipo web con datos simulados, y escribir `project/architecture.md`. Sin fecha límite.
+Definir la spec 000-tablero-base con Hannia, como planificador, en el nivel fuerte. Además del tablero, la 000 crea lo que `project/architecture.md` da por hecho: el proyecto, los tres comandos, el candado de las pruebas y la publicación en GitHub Pages. Aún no hay código.
 
 ## Read first
 
 - `project/product.md`
+- `project/architecture.md` (y el registro de `project/decisions/` que toque la spec)
 - `project/arquitectura-flujos-pantallas.pdf` (pantallas y flujos; donde difiera de `product.md`, vale `product.md`)
 - `project/roadmap.md`
 - `design/guide.md` (y el prototipo `design/prototypes/prototipo.html`)
