@@ -1,0 +1,76 @@
+/* Cada dibujo se traza con el color que le dé quien lo usa. */
+
+.formas {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.dibujo {
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Scribbles: el trazo no engorda al agrandar el dibujo. */
+.dibujo[class*='dibujo--t-'] {
+  stroke-width: var(--trazo);
+}
+
+/* Manchas: solo relleno. */
+.dibujo--m1,
+.dibujo--m2,
+.dibujo--m3,
+.dibujo--m4,
+.dibujo--m5 {
+  aspect-ratio: 1;
+  fill: currentColor;
+  stroke: none;
+}
+
+.dibujo--hoja,
+.dibujo--fecha,
+.dibujo--si,
+.dibujo--no {
+  width: var(--icono);
+  height: var(--icono);
+  stroke-width: var(--icono-trazo);
+}
+
+.dibujo--columnas,
+.dibujo--comunidad,
+.dibujo--menu {
+  width: var(--icono-menu);
+  height: var(--icono-menu);
+  stroke-width: var(--icono-menu-trazo);
+}
+
+.dibujo--logo-pila {
+  width: var(--logo-pila-ancho);
+  height: var(--logo-pila-alto);
+  stroke: none;
+}
+
+.dibujo--t-enviada {
+  aspect-ratio: 180 / 108;
+}
+
+.dibujo--t-revision {
+  aspect-ratio: 180 / 70;
+}
+
+.dibujo--t-entrevista {
+  aspect-ratio: 146 / 108;
+}
+
+.dibujo--t-oferta {
+  aspect-ratio: 140 / 120;
+}
+
+.dibujo--t-cerrada {
+  aspect-ratio: 150 / 96;
+}

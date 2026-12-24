@@ -1,0 +1,171 @@
+/* En computador va a la izquierda; desde "tableta" (820 px) pasa abajo. */
+
+.menu {
+  position: fixed;
+  z-index: 2;
+  top: var(--ancho-menu-separacion);
+  bottom: var(--ancho-menu-separacion);
+  left: var(--ancho-menu-separacion);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--ancho-menu);
+  padding: var(--espacio-6) 0 var(--espacio-10);
+  overflow-y: auto;
+  border-radius: var(--radio-panel);
+  box-shadow: var(--sombra-bloque);
+}
+
+.menu__logo {
+  display: flex;
+  flex: none;
+  color: var(--tinta);
+}
+
+.menu__secciones {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: 100%;
+  /* El sitio de "Agregar" (spec 002): así las secciones quedan donde se aprobaron. */
+  padding-top: var(--boton-agregar);
+}
+
+/* Las cuatro secciones quedan en el medio y Perfil, abajo. */
+.menu__secciones li:first-child {
+  margin-top: auto;
+}
+
+.menu__secciones li:nth-child(4) {
+  margin-bottom: auto;
+}
+
+.menu__enlace {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  border-radius: var(--radio-control);
+  color: var(--tinta);
+  font-size: var(--letra-menu);
+  text-decoration: none;
+  text-align: center;
+}
+
+.menu__enlace[aria-current='page'] {
+  font-weight: var(--peso-fuerte);
+}
+
+.menu__marca {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: var(--boton-icono);
+  min-height: var(--icono-menu);
+}
+
+/* El círculo marca la sección activa. */
+.menu__cerco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: none;
+  width: calc(var(--boton-icono) + var(--espacio-5));
+  height: calc(var(--boton-icono) - var(--espacio-3));
+  color: var(--morado-trazo);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.menu__enlace[aria-current='page'] .menu__cerco {
+  display: block;
+}
+
+.menu__persona {
+  display: grid;
+  place-items: center;
+}
+
+.menu__persona > * {
+  grid-area: 1 / 1;
+}
+
+.menu__mancha {
+  width: var(--boton-agregar);
+  color: var(--morado-mancha);
+}
+
+.menu__iniciales {
+  position: relative;
+  font-size: var(--letra-menu);
+  font-weight: var(--peso-fuerte);
+}
+
+/* El círculo de Perfil rodea la mancha, que es más grande que un ícono. */
+.menu__secciones li:last-child .menu__cerco {
+  width: calc(var(--boton-agregar) + var(--espacio-4));
+  height: var(--boton-agregar);
+}
+
+@media (max-width: 820px) {
+  .menu {
+    top: auto;
+    right: var(--espacio-4);
+    bottom: var(--espacio-4);
+    left: var(--espacio-4);
+    width: auto;
+    padding: var(--espacio-3);
+    overflow: visible;
+  }
+
+  .menu__logo {
+    display: none;
+  }
+
+  .menu__secciones {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--espacio-1);
+    padding-top: 0;
+  }
+
+  .menu__secciones li:first-child {
+    margin-top: 0;
+  }
+
+  .menu__secciones li:nth-child(4) {
+    margin-bottom: 0;
+  }
+
+  .menu__enlace {
+    justify-content: center;
+    min-height: var(--espacio-10);
+    padding: var(--espacio-2);
+  }
+
+  .menu__mancha {
+    width: var(--boton-icono);
+  }
+
+  .menu__secciones li:last-child .menu__cerco {
+    width: calc(var(--boton-icono) + var(--espacio-5));
+    height: var(--boton-icono);
+  }
+}
+
+/* En celular pequeño, solo íconos, salvo la sección activa. El nombre lo siguen leyendo los lectores. */
+@media (max-width: 420px) {
+  .menu__enlace:not([aria-current='page']) .menu__nombre {
+    position: absolute;
+    width: var(--grosor-linea);
+    height: var(--grosor-linea);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

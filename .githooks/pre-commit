@@ -1,0 +1,3 @@
+#!/bin/sh
+# Antes de guardar cada punto corren las revisiones, con el candado. Lo activa "npm run prepare".
+npm run --silent revisar

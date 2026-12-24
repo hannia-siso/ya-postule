@@ -2,16 +2,16 @@
 
 ## Tasks
 
-- [ ] 1. Crear el proyecto en la raíz: Vite, React, TypeScript 6 y React Router, con `"type": "module"`, base `/ya-postule/`, las cuatro partes de `src/` y los comandos `dev`, `build`, `test`, `revisar` y `prepare` (todos)
-- [ ] 2. Instalar Vitest, Playwright y axe, y correr las pruebas aprobadas. Deben fallar porque falta el sitio, no por un error de las pruebas (todos)
+- [x] 1. Crear el proyecto en la raíz: Vite, React, TypeScript 6 y React Router, con `"type": "module"`, base `/ya-postule/`, las cuatro partes de `src/` y los comandos `dev`, `build`, `test`, `revisar` y `prepare` (todos)
+- [x] 2. Instalar Vitest, Playwright y axe, y correr las pruebas aprobadas. Deben fallar porque falta el sitio, no por un error de las pruebas (todos)
 - [ ] 3. `src/estilos/tokens.css`, las dos fuentes, los estilos generales y los dibujos de `design/formas.svg` (AC11, AC15)
-- [ ] 4. `npm run revisar`, el candado y el aviso al guardar en git (AC15, AC16)
-- [ ] 5. `reglas/` y `datos/`: los 12 ejemplos, sus fechas, el orden, "Verificada", los contadores y la lectura de lo guardado, con pruebas libres (AC1 a AC6)
-- [ ] 6. El marco del sitio: menú, "Saltar al contenido", direcciones, pestaña, foco al cambiar de sección, línea final, secciones sin construir y página que no existe (AC7 a AC10, AC13, AC17)
-- [ ] 7. Columna, tarjeta y etiqueta, y la pantalla del tablero con su título (AC1 a AC4, AC17)
-- [ ] 8. Tamaños de pantalla, menos movimiento y menos transparencia (AC12 a AC14)
-- [ ] 9. La publicación: un archivo por sección, `404.html` y el flujo de GitHub que publica solo si todo pasa. Comprobar el enlace real (AC8, AC18)
-- [ ] 10. Recorrer el sitio con teclado, sacar las dos imágenes y mostrárselas a Hannia (AC13, AC19)
+- [x] 4. `npm run revisar`, el candado y el aviso al guardar en git (AC15, AC16)
+- [x] 5. `reglas/` y `datos/`: los 12 ejemplos, sus fechas, el orden, "Verificada", los contadores y la lectura de lo guardado, con pruebas libres (AC1 a AC6)
+- [x] 6. El marco del sitio: menú, "Saltar al contenido", direcciones, pestaña, foco al cambiar de sección, línea final, secciones sin construir y página que no existe (AC7 a AC10, AC13, AC17)
+- [x] 7. Columna, tarjeta y etiqueta, y la pantalla del tablero con su título (AC1 a AC4, AC17)
+- [x] 8. Tamaños de pantalla, menos movimiento y menos transparencia (AC12 a AC14)
+- [ ] 9. La publicación: un archivo por sección, `404.html` y el flujo de GitHub que publica solo si todo pasa. Comprobar el enlace real (AC8, AC18). *Hecho lo local; falta subir los cambios y comprobar el enlace*
+- [x] 10. Recorrer el sitio con teclado, sacar las dos imágenes y mostrárselas a Hannia (AC13, AC19)
 
 ## Dropped
 

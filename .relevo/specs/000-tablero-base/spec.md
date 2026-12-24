@@ -1,6 +1,6 @@
 # Spec 000: tablero-base
 
-- Status: defined
+- Status: implementing
 - Kind: feature
 - Level: standard
 - Depends on: none
@@ -153,6 +153,7 @@ En `pruebas/aprobadas/000-tablero-base/`. Son 56 pruebas. El 23 de diciembre de 
 
 ## Clarifications
 
+- 2026-12-23. Implementación. Al ver las imágenes, Hannia pidió dejar de lado lo que se ve en celular y centrarse en publicar y terminar la versión web. No puso reparos a la imagen de computador: se toma como su visto bueno (AC19). La de celular queda sin revisar. La adaptación ya construida se queda como está, y sus pruebas siguen bajo candado (AC12, AC14).
 - 2026-12-23. Aprobación. Hannia vio imágenes de cómo quedaría la 000 y aprobó los criterios, las 56 pruebas, el token `grosor-linea` y los dos detalles de separación. Confirmó el orden 000, 007, 001, 002. Desde hoy las pruebas están bajo candado.
 - 2026-12-23. Grill, ronda 2. Hannia aceptó las cinco propuestas y dio por cerradas las preguntas:
   - Q10: las direcciones de cada sección y el nombre en la pestaña.

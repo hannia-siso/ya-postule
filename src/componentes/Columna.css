@@ -1,0 +1,103 @@
+.columna {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  min-width: 0;
+  padding: var(--espacio-6) var(--espacio-3) var(--espacio-7);
+  overflow: hidden;
+  border-radius: var(--radio-bloque);
+  background: var(--color-suave);
+}
+
+.columna--azul {
+  --color-suave: var(--azul-suave);
+  --color-mancha: var(--azul-mancha);
+  --color-scribble: var(--azul-trazo);
+}
+
+.columna--morado {
+  --color-suave: var(--morado-suave);
+  --color-mancha: var(--morado-mancha);
+  --color-scribble: var(--morado-trazo);
+}
+
+.columna--rosa {
+  --color-suave: var(--rosa-suave);
+  --color-mancha: var(--rosa-mancha);
+  --color-scribble: var(--rosa-trazo);
+}
+
+.columna--verde {
+  --color-suave: var(--verde-suave);
+  --color-mancha: var(--verde-mancha);
+  --color-scribble: var(--verde-trazo);
+}
+
+.columna--beige {
+  --color-suave: var(--beige-suave);
+  --color-mancha: var(--beige-mancha);
+  --color-scribble: var(--beige-trazo);
+}
+
+/* Detrás de las tarjetas, para que el vidrio tenga color que dejar ver. */
+.columna__mancha {
+  position: absolute;
+  top: 8%;
+  width: 90%;
+  color: var(--color-mancha);
+}
+
+.columna--azul .columna__mancha,
+.columna--rosa .columna__mancha,
+.columna--beige .columna__mancha {
+  right: -35%;
+}
+
+.columna--morado .columna__mancha,
+.columna--verde .columna__mancha {
+  top: 16%;
+  left: -35%;
+}
+
+.columna__titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espacio-3);
+  padding: 0 var(--espacio-3);
+  font-size: var(--letra-columna);
+}
+
+.columna__numero {
+  position: relative;
+  font-family: var(--familia-texto);
+  font-size: var(--letra-apoyo);
+  font-variation-settings: normal;
+}
+
+.columna__tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.columna__titulo,
+.columna__tarjetas,
+.columna__vacia,
+.columna__scribble {
+  position: relative;
+}
+
+/* Sobre una mancha sin vidrio solo va tinta. */
+.columna__vacia {
+  padding: 0 var(--espacio-3);
+  font-size: var(--letra-apoyo);
+}
+
+.columna__scribble {
+  align-self: center;
+  width: 62%;
+  margin-top: var(--espacio-7);
+  color: var(--color-scribble);
+}

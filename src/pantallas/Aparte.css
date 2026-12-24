@@ -1,0 +1,11 @@
+/* Pantallas de solo texto: una sección sin construir y la dirección que no existe. */
+
+.aparte__frase {
+  max-width: var(--ancho-lectura);
+  margin-top: var(--espacio-4);
+  font-size: var(--letra-intro);
+}
+
+.aparte__enlace {
+  margin-top: var(--espacio-5);
+}

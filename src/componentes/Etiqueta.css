@@ -1,0 +1,19 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--espacio-3);
+  min-height: var(--alto-etiqueta);
+  margin-top: var(--espacio-2);
+  padding: 0 var(--espacio-4);
+  border: var(--grosor-linea) solid var(--borde);
+  border-radius: var(--radio-etiqueta);
+  font-size: var(--letra-apoyo);
+  font-weight: var(--peso-medio);
+}
+
+.etiqueta--verificada {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--blanco);
+}

@@ -1,0 +1,2 @@
+# El aviso de git corre con sh: necesita saltos de línea de Unix también en Windows.
+.githooks/* text eol=lf

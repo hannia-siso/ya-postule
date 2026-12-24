@@ -1,0 +1,37 @@
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-5) var(--espacio-5) var(--espacio-4);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+  /* Los nombres largos bajan de línea y nunca se cortan. */
+  overflow-wrap: anywhere;
+}
+
+.tarjeta__cargo {
+  font-size: var(--letra-tarjeta);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlinea-titulo);
+}
+
+.tarjeta__dato {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  color: var(--tinta-2);
+  font-size: var(--letra-apoyo);
+}
+
+.tarjeta__dato--primero {
+  margin-top: var(--espacio-2);
+}
+
+.tarjeta__nota {
+  margin-top: var(--espacio-3);
+  padding-top: var(--espacio-4);
+  border-top: var(--grosor-linea) solid var(--linea);
+  font-size: var(--letra-apoyo);
+  font-weight: var(--peso-medio);
+}

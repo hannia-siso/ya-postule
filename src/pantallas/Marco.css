@@ -1,0 +1,45 @@
+.marco {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* En computador el contenido empieza a 144 px: el menú, su separación y el aire. */
+  padding: var(--espacio-8) var(--espacio-7) var(--espacio-9)
+    calc(var(--ancho-menu) + var(--ancho-menu-separacion) + var(--espacio-5) + var(--espacio-1));
+}
+
+.marco__contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.marco__pie {
+  margin-top: var(--espacio-8);
+  color: var(--tinta-2);
+  font-size: var(--letra-apoyo);
+}
+
+/* Las manchas de detrás del menú. */
+.marco__mancha {
+  position: fixed;
+  z-index: -1;
+  width: calc(var(--ancho-menu) * 3);
+  pointer-events: none;
+}
+
+.marco__mancha--morada {
+  top: 20%;
+  left: calc(var(--ancho-menu) * -1.25);
+  color: var(--morado-suave);
+}
+
+.marco__mancha--rosa {
+  bottom: -5%;
+  left: calc(var(--ancho-menu) * -1.45);
+  color: var(--rosa-suave);
+}
+
+@media (max-width: 820px) {
+  .marco {
+    padding: var(--espacio-8) var(--espacio-5) calc(var(--espacio-10) + var(--espacio-10));
+  }
+}

@@ -27,6 +27,7 @@ Any role may add a line. Only the user decides what leaves this file and becomes
 | 2026-12-22 | Design | El prototipo no muestra cómo cambiar a mano el estado de una postulación, ni cómo elegir el motivo al cerrarla (Q11, D35). Se diseña en la spec 001, con el botón que pide D2 como alternativa a arrastrar. |
 | 2026-12-23 | Spec 000 | Antes de poner el enlace en el portafolio: terminar la 002, para que "Agregar" exista (Q2), y decidir la imagen y el texto que aparecen al compartirlo en LinkedIn o WhatsApp. |
 | 2026-12-23 | Spec 000 | Las próximas fechas de ejemplo no tienen en cuenta los festivos de Colombia, así que una entrevista puede caer en uno (Q4). |
+| 2026-12-23 | Spec 000 | Hannia pidió dejar de lado lo que se ve en celular y centrarse en la versión web. Antes de definir la 007, confirmar si vale también para las specs siguientes y qué pasa con sus criterios y pruebas de celular. |
 
 ## Debt
 

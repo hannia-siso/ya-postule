@@ -1,0 +1,110 @@
+/* Estilos generales. Todo valor sale de tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--familia-texto);
+  font-size: var(--letra-texto);
+  font-weight: var(--peso-normal);
+  line-height: var(--interlinea-texto);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--familia-titulo);
+  font-weight: var(--familia-titulo-peso);
+  font-variation-settings: var(--familia-titulo-ajustes);
+  line-height: var(--interlinea-titulo);
+}
+
+h1 {
+  font-size: var(--letra-pagina);
+  letter-spacing: var(--espaciado-pagina);
+}
+
+:focus-visible {
+  outline: var(--foco-grosor) solid var(--accion);
+  outline-offset: var(--foco-separacion);
+}
+
+/* main recibe el foco por código: no muestra contorno. */
+main:focus,
+main:focus-visible {
+  outline: none;
+}
+
+/* Vidrio: solo donde hay color detrás. */
+.vidrio {
+  border: var(--grosor-linea) solid var(--vidrio-borde);
+  background: var(--vidrio);
+  -webkit-backdrop-filter: var(--desenfoque-vidrio);
+  backdrop-filter: var(--desenfoque-vidrio);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vidrio {
+    background: var(--vidrio-solido);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Texto que solo leen los lectores de pantalla. Su contenedor necesita "position: relative". */
+.solo-lector {
+  position: absolute;
+  width: var(--grosor-linea);
+  height: var(--grosor-linea);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: absolute;
+  z-index: 3;
+  top: var(--espacio-3);
+  left: var(--espacio-3);
+  padding: var(--espacio-4) var(--espacio-5);
+  border-radius: var(--radio-control);
+  background: var(--blanco);
+  color: var(--accion);
+  font-weight: var(--peso-fuerte);
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+.enlace {
+  display: inline-block;
+  color: var(--accion);
+  font-weight: var(--peso-fuerte);
+  text-decoration-color: var(--borde);
+  text-underline-offset: var(--espacio-2);
+}

@@ -1,0 +1,140 @@
+/*
+  Los tokens de design/tokens.md, con sus mismos nombres. Manda ese archivo: un valor se cambia
+  primero allá, con el sí de Hannia, y después aquí. "npm run revisar" compara los dos.
+  Aquí solo se declaran variables.
+*/
+
+:root {
+  /* Color */
+  --fondo: #f7f3ea;
+  --blanco: #ffffff;
+  --tinta: #2b2140;
+  --tinta-2: #574d6e;
+  --accion: #46337a;
+  --accion-hover: #37275f;
+  --error: #9c2743;
+  --borde: #776c8e;
+  --linea: rgba(43, 33, 64, .16);
+  --espera: rgba(43, 33, 64, .12);
+  --azul-suave: #dbe8f7;
+  --azul-mancha: #b5d0ef;
+  --azul-trazo: #7fa6d6;
+  --morado-suave: #e6dff6;
+  --morado-mancha: #cbbcee;
+  --morado-trazo: #9c84d6;
+  --rosa-suave: #f8e0e7;
+  --rosa-mancha: #f0bccb;
+  --rosa-trazo: #df8aa3;
+  --verde-suave: #dbefe0;
+  --verde-mancha: #b3dcc0;
+  --verde-trazo: #74b98a;
+  --beige-suave: #ebe4d7;
+  --beige-mancha: #d8ccb8;
+  --beige-trazo: #b09f82;
+  --vidrio: rgba(255, 255, 255, .58);
+  --vidrio-hover: rgba(255, 255, 255, .76);
+  --vidrio-borde: rgba(255, 255, 255, .95);
+  --vidrio-panel: rgba(255, 253, 249, .6);
+  --vidrio-solido: #fffdf8;
+  --velo: rgba(255, 252, 246, .42);
+
+  /* Letra */
+  --familia-titulo: 'Fraunces Variable', Georgia, serif;
+  --familia-titulo-peso: 400;
+  --familia-titulo-ajustes: 'SOFT' 100, 'WONK' 0;
+  --familia-texto: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-fuerte: 600;
+  --letra-portada: 56px;
+  --letra-pagina: 44px;
+  --letra-panel: 28px;
+  --letra-bloque: 24px;
+  --letra-columna: 20px;
+  --letra-intro: 17px;
+  --letra-tarjeta: 16px;
+  --letra-texto: 15px;
+  --letra-apoyo: 14px;
+  --letra-menu: 13px;
+  --letra-contador: 12px;
+  --interlinea-corta: 1.15;
+  --interlinea-titulo: 1.25;
+  --interlinea-texto: 1.45;
+  --espaciado-pagina: -0.01em;
+
+  /* Espacio y tamaño */
+  --espacio-1: 2px;
+  --espacio-2: 4px;
+  --espacio-3: 8px;
+  --espacio-4: 12px;
+  --espacio-5: 16px;
+  --espacio-6: 20px;
+  --espacio-7: 24px;
+  --espacio-8: 32px;
+  --espacio-9: 48px;
+  --espacio-10: 64px;
+  --alto-control: 44px;
+  --alto-chip: 36px;
+  --alto-etiqueta: 30px;
+  --boton-icono: 40px;
+  --boton-agregar: 54px;
+  --icono: 16px;
+  --icono-trazo: 1.6;
+  --icono-menu: 24px;
+  --icono-menu-trazo: 1.25;
+  --trazo: 2.4px;
+  --grosor-linea: 1px;
+  --ancho-menu: 110px;
+  --ancho-menu-separacion: 16px;
+  --ancho-panel: 440px;
+  --ancho-panel-margen: 24px;
+  --ancho-columna: 220px;
+  --ancho-respiro: 330px;
+  --ancho-lectura: 54ch;
+  --ancho-pagina: 1300px;
+  --logo-linea-ancho: 146px;
+  --logo-linea-alto: 34px;
+  --logo-linea-franja-ancho: 122px;
+  --logo-linea-franja-alto: 28px;
+  --logo-pila-ancho: 80px;
+  --logo-pila-alto: 45px;
+  --logo-yp-alto: 16px;
+
+  /* Otros */
+  --radio-etiqueta: 10px;
+  --radio-control: 14px;
+  --radio-tarjeta: 16px;
+  --radio-bloque: 24px;
+  --radio-panel: 28px;
+  --sombra-tarjeta: 0 8px 18px -14px rgba(43, 33, 64, .5);
+  --sombra-bloque: 0 10px 26px -18px rgba(43, 33, 64, .5);
+  --sombra-panel: -18px 0 50px -24px rgba(43, 33, 64, .45);
+  --sombra-agregar: 0 10px 20px -10px rgba(70, 51, 122, .8);
+  --desenfoque-vidrio: blur(15px) saturate(1.4);
+  --desenfoque-panel: blur(22px) saturate(1.7);
+  --foco-grosor: 3px;
+  --foco-separacion: 2px;
+  --mover-rapido: 160ms ease-out;
+  --mover-panel: 220ms ease-out;
+  --mover-trazo: 700ms ease-out 150ms;
+  --mover-espera: 1600ms ease-in-out alternate;
+  --mover-espera-desde: 100%;
+  --mover-espera-hasta: 45%;
+  --duracion-aviso: 5s;
+}
+
+/* Por debajo de pantalla-amplia */
+@media (max-width: 1420px) {
+  :root {
+    --letra-columna: 17px;
+    --ancho-columna: 200px;
+  }
+}
+
+/* En celular */
+@media (max-width: 820px) {
+  :root {
+    --letra-portada: 44px;
+    --letra-pagina: 34px;
+  }
+}
